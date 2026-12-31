@@ -75,7 +75,7 @@ article p{font-size:1.3rem;font-weight:500;line-height:1.75;margin-bottom:14px}
 .date{font-size:1.15rem!important;opacity:.8}
 .pg:nth-of-type(4) p:last-child{margin-top:28px}
 nav{border-top:1px solid #8a5a2b55;padding-top:14px}
-#love{font:700 1.9rem "Dancing Script",cursive;color:#b92d5a;background:#fff6;border:2px dashed #b92d5a;border-radius:30px;padding:0 16px;cursor:pointer;vertical-align:middle;animation:beat 1.4s ease-in-out infinite}
+#love,#ly{font:700 1.9rem "Dancing Script",cursive;color:#b92d5a;background:#fff6;border:2px dashed #b92d5a;border-radius:30px;padding:0 16px;cursor:pointer;vertical-align:middle;animation:beat 1.4s ease-in-out infinite}
 @keyframes beat{50%{scale:1.08}}
 .rain{position:fixed;top:0;z-index:30;pointer-events:none;white-space:nowrap;font:700 1.3rem "Dancing Script",cursive;text-shadow:0 0 4px #fff,0 0 6px #fff}
 </style>
@@ -100,7 +100,7 @@ nav{border-top:1px solid #8a5a2b55;padding-top:14px}
 <article lang="vi">
 <div class="pg">
 <p class="date">Ngày 31 tháng 12, 2026</p>
-<p>Gửi Em yêu,</p>
+<p>Gửi <button id="ly" type="button">TrLy ♥</button> yêu,</p>
 <p>Năm 2026 sắp kết thúc, anh muốn dành chút khoảnh khắc cuối cùng này để nói rằng anh hạnh phúc biết bao khi có em trong lúc này. Đầu năm anh cứ nghĩ anh lại một mình, nhưng mà ai ngờ ông trời lại đưa em đến với anh.</p>
 <p>TrLy của anh, từ ngày có em, anh có thêm một người để nhớ, để thương và để mong được gặp mỗi ngày. Chỉ cần nghĩ đến em thôi là anh đã thấy háo hức ruifi, nào là ghẹo em, trêu em, thơm em,.... vân vân đủ thứ để hâm nóng tình cảm của hai ta ♥</p>
 </div>
@@ -164,6 +164,9 @@ document.getElementById('love').onclick=()=>{for(let i=0;i<60;i++){const t=docum
 t.style.color=['#d6336c','#2f86d1','#7a55d6','#ff5f95'][i%4];t.style.fontSize=16+Math.random()*16+'px';document.body.append(t);
 t.style.left=Math.random()*Math.max(innerWidth-t.offsetWidth,0)+'px';
 t.animate([{transform:'translateY(-60px)'},{transform:`translateY(${innerHeight+40}px) rotate(${Math.random()*30-15}deg)`}],{duration:2600+Math.random()*2000,delay:Math.random()*2500,fill:'both',easing:'linear'}).onfinish=()=>t.remove()}};
+document.getElementById('ly').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,cats=['🐱','😺','😸','😻','😽','🐈'];
+for(let i=0;i<40;i++){const t=document.createElement('span'),dx=(Math.random()-.5)*innerWidth,up=80+Math.random()*220;t.className='rain';t.textContent=cats[i%cats.length];t.style.left=x+'px';t.style.top=y+'px';t.style.fontSize=24+Math.random()*22+'px';document.body.append(t);
+t.animate([{transform:'translate(-50%,-50%) scale(.3)',easing:'ease-out'},{transform:`translate(${dx*.6}px,${-up}px)`,offset:.35,easing:'ease-in'},{transform:`translate(${dx}px,${innerHeight-y+60}px) rotate(${Math.random()*120-60}deg)`}],{duration:2200+Math.random()*1200,delay:Math.random()*400,fill:'both'}).onfinish=()=>t.remove()}};
 const midnight=new Date(2027,0,1);
 function tick(){const s=Math.ceil((midnight-Date.now())/1000),c=document.getElementById('count');
 if(s<=0){c.textContent='Chúc mừng năm mới 2027 ♥';return}
