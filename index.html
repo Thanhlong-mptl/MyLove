@@ -78,6 +78,11 @@ nav{border-top:1px solid #8a5a2b55;padding-top:14px}
 #love,#ly{font:700 1.9rem "Dancing Script",cursive;color:#b92d5a;background:#fff6;border:2px dashed #b92d5a;border-radius:30px;padding:0 16px;cursor:pointer;vertical-align:middle;animation:beat 1.4s ease-in-out infinite}
 @keyframes beat{50%{scale:1.08}}
 .rain{position:fixed;top:0;z-index:30;pointer-events:none;white-space:nowrap;font:700 1.3rem "Dancing Script",cursive;text-shadow:0 0 4px #fff,0 0 6px #fff}
+#ny{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;background:#5b4a7899;padding:16px;font-family:"Dancing Script",cursive}
+#ny>div{display:flex;flex-direction:column;gap:12px;width:min(340px,100%);background:var(--paper);border:8px solid var(--pink);border-radius:22px;padding:28px 20px;animation:pop .6s ease-out}
+#ny p{font-size:1.6rem;font-weight:600}
+#ny b{font-size:2.6rem;letter-spacing:3px;color:#b92d5a}
+#ny button{font:600 1.3rem "Dancing Script",cursive;color:var(--ink);background:var(--blue);border:0;border-radius:30px;padding:10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -167,9 +172,10 @@ t.animate([{transform:'translateY(-60px)'},{transform:`translateY(${innerHeight+
 document.getElementById('ly').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,cats=['🐱','😺','😸','😻','😽','🐈'];
 for(let i=0;i<40;i++){const t=document.createElement('span'),dx=(Math.random()-.5)*innerWidth,up=80+Math.random()*220;t.className='rain';t.textContent=cats[i%cats.length];t.style.left=x+'px';t.style.top=y+'px';t.style.fontSize=24+Math.random()*22+'px';document.body.append(t);
 t.animate([{transform:'translate(-50%,-50%) scale(.3)',easing:'ease-out'},{transform:`translate(${dx*.6}px,${-up}px)`,offset:.35,easing:'ease-in'},{transform:`translate(${dx}px,${innerHeight-y+60}px) rotate(${Math.random()*120-60}deg)`}],{duration:2200+Math.random()*1200,delay:Math.random()*400,fill:'both'}).onfinish=()=>t.remove()}};
-const midnight=new Date(2027,0,1);
+const midnight=location.hash==='#test'?new Date(Date.now()+5000):new Date(2027,0,1);
+function reveal(){const d=document.createElement('div');d.id='ny';d.setAttribute('role','alertdialog');d.innerHTML='<div><p>Chúc mừng năm mới 2027 ♥</p><p>Mã mở thư của em là</p><b>11102026</b><button type="button">Mở thư thôi</button></div>';document.body.append(d);d.querySelector('button').onclick=()=>d.remove();hearts()}
 function tick(){const s=Math.ceil((midnight-Date.now())/1000),c=document.getElementById('count');
-if(s<=0){c.textContent='Chúc mừng năm mới 2027 ♥';return}
+if(s<=0){c.textContent='Chúc mừng năm mới 2027 ♥';reveal();return}
 const pad=n=>String(n).padStart(2,'0');
 c.textContent=`Còn ${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)} nữa là đến 2027, bên em`;setTimeout(tick,1000)}
 tick();
