@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for you</title>
+<meta name="claude:search" content="Trang thư tình màu hồng và xanh. Chạm vào phong bì, nhập mã bí mật để đọc thư năm mới, có đếm ngược đến 2027 và những trái tim bay.">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Dancing+Script:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ink:#5b4a78;--pink:#ffc2d6;--rose:#ff8fb3;--blue:#bfe3ff;--lilac:#dccbff;--paper:#fffafc}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:linear-gradient(160deg,#ffd9e8,#e9dcff 50%,#cdeaff) fixed;color:var(--ink);font-family:"Patrick Hand",cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;overflow-x:hidden;padding:16px}
+h1{font-size:clamp(2rem,8vw,3rem);font-weight:400}
+p{font-size:1.25rem}
+#env{position:relative;width:min(340px,86vw);aspect-ratio:3/2;border:0;background:none;cursor:pointer;perspective:900px;filter:drop-shadow(0 14px 18px #7a5c9a40);animation:bob 3s ease-in-out infinite}
+#env:focus-visible{outline:3px dashed var(--ink);outline-offset:12px}
+#env span{position:absolute;inset:0;border-radius:10px}
+.back{background:var(--blue)}
+.sheet{inset:10px 18px!important;background:#ecd6a8;transition:transform .6s .5s;z-index:1}
+.front{background:var(--pink);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.flap{background:#ffadc9;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .5s,z-index 0s .25s;z-index:3}
+#env .seal{inset:auto;left:calc(50% - 30px);top:calc(60% - 30px);width:60px;height:60px;border-radius:50%;background:var(--rose);color:#fff;font-size:32px;line-height:60px;z-index:4;transition:opacity .3s}
+.open{animation:none!important}
+.open .flap{transform:rotateX(180deg);z-index:0!important}
+.open .sheet{transform:translateY(-55%)}
+.open .seal{opacity:0}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#letter{position:fixed;inset:0;display:none;background:#5b4a7855;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;z-index:10}
+#letter.show{display:flex}
+article{margin:auto;width:min(480px,100%);color:#2c3566;background:linear-gradient(transparent 32%,#8a5a2b30 33%,#fff6 34%,transparent 39%,transparent 65%,#8a5a2b30 66%,#fff6 67%,transparent 72%),radial-gradient(circle at 40% 30%,#f7e8c6,#e6cc9c 75%,#d3b07a);border-radius:3px;box-shadow:0 18px 40px #3d24104d,inset 0 0 40px #8a5a2b40;rotate:-1deg;padding:36px 28px 24px;text-align:left;animation:pop .6s ease-out}
+article nav button,article #close{background:#8a5a2b;color:#fff8e8}
+.date{text-align:right!important}
+article p{line-height:32px;margin-bottom:32px}
+.pg:nth-of-type(4) p:last-child{text-align:right}
+@keyframes pop{from{transform:translateY(60px) scale(.6);opacity:0}}
+#close{display:block;margin:0 auto;font:1.15rem "Patrick Hand",cursive;color:var(--ink);background:var(--lilac);border:0;border-radius:30px;padding:10px 24px;cursor:pointer}
+.h{position:fixed;bottom:-40px;pointer-events:none;z-index:11;animation:up 5s linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+body>h1,body>p,#env{z-index:1}
+body>h1,body>p{position:relative;pointer-events:none}
+.f{position:fixed;left:0;top:0;background:none;border:0;padding:6px;line-height:1;cursor:grab;opacity:.85;touch-action:none;user-select:none;-webkit-user-select:none}
+.f:active{cursor:grabbing}
+.pop{position:fixed;z-index:20;transform:translate(-50%,-100%);white-space:nowrap;background:var(--paper);border:3px solid var(--rose);border-radius:30px;padding:6px 16px;font-size:1.3rem;pointer-events:none;animation:say 1.8s ease-out forwards}
+@keyframes say{0%{opacity:0;scale:.4}20%{opacity:1;scale:1.1}80%{opacity:1;scale:1}100%{opacity:0;translate:0 -30px}}
+.bit{position:fixed;z-index:20;pointer-events:none;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff}
+#lock{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:#5b4a7855;padding:16px}
+#lock[hidden]{display:none}
+#lock>div{display:flex;flex-direction:column;gap:12px;width:min(320px,100%);background:var(--paper);border:8px solid var(--pink);border-radius:18px;padding:24px;font-size:1.3rem}
+#lock input,#lock button{font:1.2rem "Patrick Hand",cursive;color:var(--ink);border-radius:30px;padding:8px 16px;border:2px solid var(--blue);text-align:center}
+#lock button{background:var(--blue);cursor:pointer}
+#lock #back{background:none;border-color:transparent}
+.pg[hidden]{display:none}
+.pg{min-height:352px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+nav button{font:1.15rem "Patrick Hand",cursive;color:var(--ink);background:var(--blue);border:0;border-radius:30px;padding:8px 20px;cursor:pointer}
+nav button:disabled{visibility:hidden}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.h{display:none}}
+h1,#env .seal{font-family:"Great Vibes",cursive}
+body>p,#lock,#lock input,#lock button,article,article nav button,article #close,.bit{font-family:"Dancing Script",cursive!important;font-weight:600}
+h1{font-size:clamp(2.6rem,11vw,4rem);text-shadow:0 2px 0 #fff}
+article p{font-size:1.4rem}
+article{position:relative;border-radius:2px 5px 3px 6px}
+article::before,#env span:not(.seal)::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.back{background:linear-gradient(#a9d4f5,#cfeaff)}
+.front{background:linear-gradient(32deg,#ffc9da 45%,#f5a9c2 50%,transparent 51%),linear-gradient(-32deg,#ffc0d4 45%,#f2a2bd 50%,transparent 51%),linear-gradient(#ffd3e1,#ffbdd2)}
+.flap{background:linear-gradient(#f79cbb,#ffc2d6 62%)}
+#env{filter:drop-shadow(0 4px 3px #5b3a6033) drop-shadow(0 22px 22px #5b3a6040)}
+#env .seal{background:radial-gradient(circle at 35% 30%,#ff9db8,#d8466f 45%,#a92350);border-radius:48% 52% 50% 46%/52% 46% 54% 48%;box-shadow:0 3px 6px #5b103066,inset 0 0 0 5px #b92d5a,inset 2px 3px 7px #fff7,inset -3px -4px 8px #6d0f3088;color:#ffd5e0;text-shadow:0 -1px 1px #6d0f30}
+</style>
+</head>
+<body>
+<h1 id="title">Gửi người anh thương nhất</h1>
+<button id="env" aria-label="Mở thư">
+<span class="back"></span><span class="sheet"></span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
+</button>
+<p>Chạm vào phong bì để mở thư</p>
+<p id="count" aria-live="off"></p>
+<div id="lock" role="dialog" aria-label="Mã bí mật" hidden>
+<div>
+<label for="code">Nhập mã bí mật của chúng mình</label>
+<input id="code" type="password" inputmode="numeric" maxlength="10" autocomplete="off">
+<span id="err" role="alert"></span>
+<button id="go">Mở thư</button>
+<button id="back">Để sau</button>
+</div>
+</div>
+<div id="letter" role="dialog" aria-label="Lá thư của em">
+<article lang="vi">
+<div class="pg">
+<p class="date">Ngày 31 tháng 12, 2026</p>
+<p>Em yêu,</p>
+<p>Một năm nữa sắp qua, anh muốn dành chút khoảnh khắc cuối cùng này để nói rằng anh hạnh phúc biết bao khi có em trong đó.</p>
+</div>
+<div class="pg" hidden>
+<p>Cảm ơn em vì những tiếng cười, những câu chuyện nhỏ và sự kiên nhẫn của em.</p>
+<p>Em là người anh muốn kể cho nghe mọi điều. Có em, cả những ngày bình thường cũng trở nên dịu dàng hơn.</p>
+</div>
+<div class="pg" hidden>
+<p>Năm 2027, anh muốn có thêm thật nhiều điều như thế:</p>
+<p>thêm những bữa ăn cùng nhau,<br>thêm những tấm ảnh ngốc nghếch,<br>thêm những đêm trò chuyện,<br>và thêm thật nhiều nụ cười của em.</p>
+</div>
+<div class="pg" hidden>
+<p>Vậy nên trước khi năm cũ khép lại, anh hứa: anh sẽ luôn chọn em.</p>
+<p>Chúc mừng năm mới. Anh yêu em.</p>
+<p>Mãi là của em ♥</p>
+</div>
+<nav><button id="prev">Trước</button><span id="num"></span><button id="next">Tiếp</button></nav>
+<button id="close">Đóng thư</button>
+</article>
+</div>
+<script>
+const env=document.getElementById('env'),letter=document.getElementById('letter'),close=document.getElementById('close');
+function hearts(){for(let i=0;i<22;i++){const h=document.createElement('span');h.className='h';h.textContent='♥';h.style.cssText=`left:${Math.random()*100}%;font-size:${14+Math.random()*24}px;color:${['#ff8fb3','#8ccbff','#b9a0ff','#fff'][i%4]};animation-delay:${Math.random()*1.5}s`;document.body.append(h);setTimeout(()=>h.remove(),7000)}}
+const lock=document.getElementById('lock'),code=document.getElementById('code'),err=document.getElementById('err');
+function openIt(){env.classList.add('open');setTimeout(()=>{letter.classList.add('show');letter.scrollTop=0;close.focus({preventScroll:true});hearts()},1200)}
+env.onclick=()=>{lock.hidden=false;code.value='';err.textContent='';code.focus()};
+function tryCode(){if(btoa(code.value.replace(/\D/g,''))==='MTExMDIwMjY='){lock.hidden=true;openIt()}else{err.textContent='Mã chưa đúng. Thử lại nhé.';code.value='';code.focus()}}
+document.getElementById('go').onclick=tryCode;
+code.onkeydown=e=>{if(e.key==='Enter')tryCode();if(e.key==='Escape')lock.hidden=true};
+document.getElementById('back').onclick=()=>lock.hidden=true;
+close.onclick=()=>{letter.classList.remove('show');env.classList.remove('open');env.focus()};
+const pages=document.querySelectorAll('.pg'),prev=document.getElementById('prev'),next=document.getElementById('next');
+let n=0;
+function show(i){n=i;pages.forEach((p,j)=>p.hidden=j!==n);prev.disabled=n===0;next.disabled=n===pages.length-1;document.getElementById('num').textContent=`${n+1} / ${pages.length}`;letter.scrollTop=0}
+prev.onclick=()=>show(n-1);next.onclick=()=>show(n+1);env.addEventListener('click',()=>show(0));show(0);
+const hs=[];
+function say(b){if(b.style.visibility==='hidden')return;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;b.style.visibility='hidden';setTimeout(()=>b.style.visibility='',2500);
+for(let i=0;i<16;i++){const t=document.createElement('span'),a=i/16*6.283+Math.random()*.4,d=60+Math.random()*90;t.className='bit';t.textContent=i%2?'ThLong':'TrLy';
+t.style.cssText=`left:${x}px;top:${y}px;color:${['#e8457c','#2f86d1','#7a55d6','#d6458f'][i%4]};font-size:${14+Math.random()*10}px`;document.body.append(t);
+t.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{opacity:1,offset:.7},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+30}px)) rotate(${Math.random()*80-40}deg)`,opacity:0}],{duration:1600,easing:'cubic-bezier(.15,.7,.4,1)',fill:'forwards'}).onfinish=()=>t.remove()}}
+for(let i=0;i<30;i++){const b=document.createElement('button');b.className='f';b.textContent='♥';b.setAttribute('aria-label','Trái tim');
+b.style.cssText=`font-size:${26+Math.random()*24}px;color:${['#ff6f9f','#6bb8f5','#a98cf0','#fff'][i%4]}`;
+document.body.append(b);
+const a=Math.random()*6.283,h={b,x:Math.random()*(innerWidth-60),y:Math.random()*(innerHeight-60),vx:Math.cos(a)*60,vy:Math.sin(a)*60,held:false};hs.push(h);
+let px,py,pt,moved;
+b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);h.held=true;h.vx=h.vy=0;px=e.clientX;py=e.clientY;pt=e.timeStamp;moved=0};
+b.onpointermove=e=>{if(!h.held)return;const dx=e.clientX-px,dy=e.clientY-py,dt=Math.max(e.timeStamp-pt,8)/1000;h.x+=dx;h.y+=dy;h.vx=dx/dt;h.vy=dy/dt;moved+=Math.abs(dx)+Math.abs(dy);px=e.clientX;py=e.clientY;pt=e.timeStamp};
+b.onpointerup=e=>{h.held=false;if(e.timeStamp-pt>100||Math.hypot(h.vx,h.vy)<45){const d=Math.random()*6.283;h.vx=Math.cos(d)*60;h.vy=Math.sin(d)*60}if(moved<8)say(b)};
+b.onpointercancel=()=>h.held=false;
+b.onclick=e=>{if(e.detail===0)say(b)}}
+let last=performance.now();
+function move(now){const dt=Math.min((now-last)/1000,.05);last=now;
+for(const h of hs){const mx=innerWidth-h.b.offsetWidth,my=innerHeight-h.b.offsetHeight;
+if(!h.held){h.x+=h.vx*dt;h.y+=h.vy*dt;const s=Math.hypot(h.vx,h.vy);if(s>45){const k=Math.max(45/s,Math.pow(.35,dt));h.vx*=k;h.vy*=k}
+if(h.x<0||h.x>mx)h.vx=h.x<0?Math.abs(h.vx):-Math.abs(h.vx);if(h.y<0||h.y>my)h.vy=h.y<0?Math.abs(h.vy):-Math.abs(h.vy)}
+h.x=Math.min(Math.max(h.x,0),mx);h.y=Math.min(Math.max(h.y,0),my);h.b.style.transform=`translate(${h.x}px,${h.y}px)`}
+requestAnimationFrame(move)}
+requestAnimationFrame(move);
+const midnight=new Date(2027,0,1);
+function tick(){const s=Math.ceil((midnight-Date.now())/1000),c=document.getElementById('count');
+if(s<=0){c.textContent='Chúc mừng năm mới 2027 ♥';return}
+const pad=n=>String(n).padStart(2,'0');
+c.textContent=`Còn ${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)} nữa là đến 2027, bên em`;setTimeout(tick,1000)}
+tick();
+</script>
+</body>
+</html>
